@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vnuhcm-tinhdiem-v1';
+const CACHE_NAME = 'vnuhcm-tinhdiem-v2';
 const APP_SHELL = [
   './',
   './index.html',
