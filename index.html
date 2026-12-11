@@ -412,13 +412,56 @@ const BK_MAJORS=BK_RAW.flatMap((blk,p)=>blk.split('\n').map(l=>{const [ma,name,b
 Object.assign(SCHOOLS.find(x=>x.id==='bk'),{majors:BK_MAJORS,render:schoolBK,
   campuses:[{name:'Cơ sở 1',address:'268 Lý Thường Kiệt,Phường Diên Hồng , TP. Hồ Chí Minh'},{name:'Cơ sở 2',address:'Khu phố Tân Lập, Phường Đông Hòa, TP. Hồ Chí Minh',mapq:'Trường Đại học Bách Khoa - ĐHQG-HCM (Cơ sở 2), Đông Hòa, Dĩ An, Bình Dương'}]});
 
+/* ===== KHUNG QUY ĐỔI BÁCH PHÂN VỊ ĐGNL ĐHQG-HCM 2026 (5 TỔ HỢP GỐC: A00, A01, B00, C00, D01) =====
+   Mỗi bảng gồm 100 nhóm phân vị (1% → 100%): [đgnlCaoNhat, đgnlThapNhat, thptCaoNhat, thptThapNhat] */
+const VNU_QD_2026={
+  A00:[[1108,996,29.75,27.5],[995,968,27.25,26.75],[967,949,26.7,26.35],[948,933,26.25,26],[932,919,25.85,25.75],[918,906,25.6,25.6],[905,895,25.5,25.35],[894,884,25.25,25.1],[883,874,25,25],[873,864,24.95,24.85],[863,856,24.75,24.7],[855,848,24.6,24.5],[847,840,24.45,24.35],[839,832,24.25,24.25],[831,825,24.2,24.1],[824,817,24,24],[816,810,23.95,23.85],[809,803,23.75,23.75],[802,796,23.7,23.6],[795,790,23.5,23.5],[789,784,23.45,23.45],[783,778,23.35,23.35],[777,772,23.25,23.25],[771,767,23.2,23.1],[766,761,23,23],[760,756,22.95,22.85],[755,751,22.75,22.75],[750,746,22.7,22.7],[745,741,22.6,22.6],[740,736,22.5,22.5],[735,731,22.45,22.35],[730,726,22.25,22.25],[725,722,22.2,22.05],[721,717,22,22],[716,713,21.95,21.95],[712,708,21.85,21.8],[707,704,21.75,21.75],[703,700,21.7,21.55],[699,695,21.5,21.5],[694,691,21.45,21.35],[690,687,21.3,21.25],[686,683,21.2,21.2],[682,679,21.1,21.05],[678,675,21,21],[674,672,20.95,20.8],[671,668,20.75,20.75],[667,664,20.7,20.55],[663,660,20.5,20.5],[659,656,20.45,20.35],[655,652,20.3,20.25],[651,649,20.2,20.1],[648,645,20.05,20],[644,642,19.95,19.95],[641,638,19.85,19.8],[637,634,19.75,19.7],[633,630,19.6,19.55],[629,627,19.5,19.45],[626,623,19.35,19.3],[622,619,19.25,19.2],[618,616,19.15,19.05],[615,612,19,19],[611,609,18.95,18.8],[608,605,18.75,18.75],[604,601,18.7,18.55],[600,598,18.5,18.5],[597,594,18.45,18.3],[593,590,18.25,18.2],[589,587,18.1,18.05],[586,583,18,17.9],[582,579,17.85,17.8],[578,575,17.75,17.65],[574,571,17.6,17.5],[570,567,17.45,17.35],[566,563,17.3,17.2],[562,559,17.15,17.05],[558,555,17,16.9],[554,551,16.85,16.75],[550,546,16.7,16.6],[545,542,16.55,16.45],[541,537,16.4,16.25],[536,533,16.2,16.1],[532,528,16.05,15.95],[527,523,15.9,15.8],[522,518,15.75,15.6],[517,513,15.55,15.45],[512,507,15.4,15.25],[506,502,15.2,15.05],[501,496,15,14.85],[495,490,14.8,14.6],[489,484,14.55,14.4],[483,477,14.35,14.15],[476,470,14.1,13.9],[469,462,13.85,13.65],[461,454,13.6,13.35],[453,444,13.3,13.05],[443,432,13,12.65],[431,418,12.6,12.25],[417,400,12.2,11.65],[399,371,11.6,10.9],[370,172,10.85,4.95]],
+  A01:[[1139,1027,29.25,26.75],[1026,1005,26.6,26],[1004,990,25.85,25.5],[989,977,25.35,25.1],[976,967,25,24.85],[966,958,24.75,24.6],[957,950,24.5,24.35],[949,942,24.25,24.1],[941,935,24,23.85],[934,928,23.75,23.75],[927,922,23.6,23.5],[921,916,23.35,23.35],[915,910,23.25,23.25],[909,904,23.1,23],[903,899,22.95,22.85],[898,893,22.75,22.75],[892,888,22.7,22.6],[887,883,22.5,22.35],[882,878,22.25,22.25],[877,874,22.1,22.1],[873,869,22,22],[868,865,21.95,21.85],[864,860,21.75,21.75],[859,856,21.7,21.6],[855,851,21.5,21.5],[850,847,21.45,21.35],[846,842,21.25,21.25],[841,838,21.2,21.1],[837,834,21,21],[833,829,20.95,20.85],[828,825,20.75,20.75],[824,821,20.7,20.6],[820,816,20.5,20.5],[815,812,20.45,20.35],[811,809,20.25,20.25],[808,805,20.2,20.2],[804,800,20.1,20.1],[799,797,20,20],[796,793,19.95,19.8],[792,789,19.75,19.75],[788,785,19.7,19.6],[784,781,19.5,19.5],[780,777,19.45,19.35],[776,773,19.25,19.25],[772,769,19.2,19.1],[768,765,19.05,19.05],[764,762,19,18.95],[761,757,18.85,18.8],[756,753,18.75,18.75],[752,749,18.7,18.55],[748,746,18.5,18.5],[745,742,18.45,18.35],[741,738,18.25,18.25],[737,734,18.2,18.2],[733,730,18.1,18.05],[729,726,18,18],[725,722,17.95,17.8],[721,718,17.75,17.75],[717,714,17.7,17.55],[713,710,17.5,17.5],[709,706,17.45,17.35],[705,702,17.25,17.25],[701,697,17.2,17.1],[696,693,17.05,17],[692,689,16.95,16.95],[688,684,16.85,16.8],[683,680,16.75,16.7],[679,676,16.6,16.55],[675,671,16.5,16.45],[670,667,16.35,16.3],[666,662,16.25,16.25],[661,657,16.2,16.05],[656,653,16,15.95],[652,648,15.85,15.8],[647,643,15.75,15.7],[642,639,15.6,15.55],[638,633,15.5,15.45],[632,628,15.35,15.3],[627,623,15.25,15.15],[622,618,15.1,15],[617,612,14.95,14.85],[611,606,14.8,14.75],[605,601,14.7,14.55],[600,595,14.5,14.45],[594,588,14.35,14.3],[587,582,14.25,14.1],[581,575,14.05,14],[574,568,13.95,13.8],[567,560,13.75,13.6],[559,552,13.55,13.45],[551,544,13.35,13.25],[543,535,13.2,13],[534,526,12.95,12.8],[525,515,12.75,12.55],[514,503,12.5,12.3],[502,490,12.25,12],[489,473,11.95,11.7],[472,452,11.6,11.2],[451,420,11.15,10.55],[419,27,10.5,5.95]],
+  B00:[[1127,1004,30,28.5],[1003,983,28.25,27.6],[982,967,27.5,27.25],[966,953,27.1,26.85],[952,941,26.75,26.6],[940,932,26.5,26.35],[931,923,26.25,26.1],[922,914,26,25.85],[913,905,25.75,25.75],[904,897,25.6,25.5],[896,890,25.35,25.35],[889,882,25.25,25.1],[881,876,25,25],[875,870,24.85,24.85],[869,863,24.75,24.75],[862,857,24.7,24.6],[856,851,24.5,24.5],[850,846,24.45,24.35],[845,841,24.25,24.1],[840,835,24,24],[834,829,23.85,23.85],[828,824,23.75,23.75],[823,818,23.7,23.7],[817,812,23.6,23.6],[811,807,23.5,23.5],[806,802,23.45,23.35],[801,796,23.25,23.25],[795,790,23.2,23.1],[789,786,23,23],[785,780,22.95,22.95],[779,775,22.85,22.85],[774,769,22.75,22.75],[768,765,22.7,22.6],[764,760,22.5,22.5],[759,755,22.45,22.3],[754,750,22.25,22.25],[749,745,22.2,22.2],[744,739,22.1,22.1],[738,734,22,21.95],[733,729,21.85,21.8],[728,724,21.75,21.75],[723,719,21.7,21.55],[718,714,21.5,21.5],[713,710,21.45,21.35],[709,706,21.3,21.25],[705,701,21.2,21.1],[700,697,21,21],[696,692,20.95,20.95],[691,687,20.85,20.8],[686,683,20.75,20.75],[682,678,20.7,20.6],[677,674,20.55,20.5],[673,670,20.45,20.35],[669,665,20.25,20.25],[664,661,20.2,20.2],[660,657,20.1,20.05],[656,653,20,19.95],[652,649,19.85,19.8],[648,644,19.75,19.7],[643,640,19.6,19.55],[639,636,19.5,19.45],[635,631,19.35,19.3],[630,628,19.25,19.2],[627,623,19.1,19.05],[622,619,19,18.95],[618,615,18.9,18.8],[614,610,18.75,18.75],[609,605,18.7,18.55],[604,601,18.5,18.45],[600,597,18.35,18.25],[596,592,18.2,18.1],[591,588,18.05,18],[587,583,17.95,17.8],[582,579,17.75,17.65],[578,575,17.6,17.55],[574,569,17.5,17.45],[568,565,17.35,17.25],[564,560,17.2,17.05],[559,555,17,16.95],[554,550,16.85,16.75],[549,544,16.7,16.6],[543,540,16.55,16.4],[539,535,16.35,16.25],[534,530,16.2,16.1],[529,523,16.05,15.95],[522,517,15.85,15.75],[516,510,15.7,15.6],[509,504,15.55,15.4],[503,497,15.35,15.25],[496,491,15.2,15],[490,482,14.95,14.8],[481,475,14.75,14.55],[474,467,14.5,14.25],[466,457,14.2,13.95],[456,446,13.9,13.6],[445,434,13.55,13.25],[433,418,13.2,12.8],[417,401,12.75,12.25],[400,367,12.2,11.45],[366,203,11.4,7.5]],
+  C00:[[956,805,28,25.85],[804,754,25.75,25.35],[753,730,25.25,25],[729,711,24.85,24.75],[710,698,24.6,24.45],[697,687,24.35,24.25],[686,676,24.2,24],[675,667,23.95,23.83],[666,659,23.75,23.6],[658,651,23.5,23.5],[650,644,23.45,23.33],[643,638,23.25,23.25],[637,633,23.2,23.08],[632,627,23,23],[626,622,22.95,22.85],[621,617,22.75,22.75],[616,611,22.7,22.6],[610,607,22.5,22.5],[606,602,22.45,22.45],[601,598,22.35,22.3],[597,594,22.25,22.25],[593,590,22.2,22.1],[589,586,22,22],[585,583,21.95,21.95],[582,579,21.85,21.78],[578,576,21.75,21.75],[575,573,21.7,21.6],[572,570,21.58,21.55],[569,567,21.5,21.5],[566,563,21.45,21.35],[562,561,21.33,21.3],[560,558,21.25,21.25],[557,555,21.2,21.1],[554,551,21.05,21],[550,548,20.95,20.95],[547,545,20.85,20.8],[544,542,20.75,20.75],[541,540,20.7,20.7],[539,537,20.6,20.52],[536,535,20.5,20.5],[534,532,20.45,20.42],[531,529,20.35,20.3],[528,526,20.25,20.25],[525,524,20.2,20.1],[523,522,20.08,20.05],[521,520,20,20],[519,517,19.95,19.85],[516,515,19.8,19.8],[514,512,19.75,19.75],[511,509,19.7,19.6],[508,506,19.55,19.53],[505,504,19.5,19.5],[503,501,19.45,19.35],[500,499,19.3,19.27],[498,496,19.25,19.25],[495,494,19.2,19.1],[493,491,19.05,19.02],[490,489,19,18.95],[488,487,18.92,18.85],[486,484,18.83,18.77],[483,482,18.75,18.7],[481,479,18.67,18.6],[478,477,18.55,18.5],[476,474,18.45,18.4],[473,471,18.35,18.3],[470,469,18.27,18.25],[468,467,18.22,18.15],[466,464,18.1,18.05],[463,462,18,18],[461,459,17.95,17.85],[458,456,17.8,17.8],[455,454,17.75,17.7],[453,452,17.65,17.6],[451,448,17.55,17.5],[447,446,17.45,17.4],[445,442,17.35,17.3],[441,439,17.25,17.2],[438,436,17.1,17.08],[435,433,17.05,16.95],[432,429,16.85,16.83],[428,426,16.8,16.75],[425,422,16.7,16.6],[421,419,16.58,16.5],[418,415,16.45,16.35],[414,412,16.3,16.25],[411,409,16.2,16.1],[408,405,16.05,15.9],[404,401,15.85,15.75],[400,397,15.7,15.6],[396,392,15.55,15.4],[391,388,15.35,15.2],[387,382,15.15,15],[381,376,14.95,14.75],[375,369,14.7,14.5],[368,362,14.45,14.2],[361,354,14.15,13.85],[353,343,13.8,13.5],[342,328,13.45,13.05],[327,307,13,12.2],[306,192,12.15,7.55]],
+  D01:[[1124,1014,28.5,25.5],[1013,990,25.25,25],[989,973,24.92,24.58],[972,960,24.5,24.25],[959,948,24.1,24],[947,938,23.91,23.75],[937,929,23.67,23.58],[928,920,23.5,23.33],[919,912,23.25,23.25],[911,905,23.17,23.1],[904,898,23,22.85],[897,891,22.75,22.75],[890,885,22.67,22.58],[884,879,22.5,22.5],[878,873,22.42,22.33],[872,867,22.25,22.25],[866,862,22.17,22.08],[861,857,22,22],[856,851,21.92,21.83],[850,846,21.75,21.75],[845,841,21.67,21.67],[840,836,21.66,21.58],[835,831,21.5,21.5],[830,827,21.42,21.33],[826,822,21.25,21.25],[821,817,21.17,21.17],[816,813,21.16,21.08],[812,808,21,21],[807,804,20.95,20.83],[803,799,20.75,20.75],[798,795,20.67,20.67],[794,791,20.6,20.58],[790,787,20.5,20.5],[786,782,20.42,20.42],[781,778,20.35,20.33],[777,774,20.25,20.25],[773,770,20.17,20.17],[769,766,20.16,20.08],[765,762,20,20],[761,758,19.95,19.95],[757,754,19.92,19.83],[753,750,19.75,19.75],[749,746,19.67,19.67],[745,742,19.66,19.58],[741,738,19.5,19.5],[737,734,19.45,19.45],[733,730,19.43,19.33],[729,726,19.25,19.25],[725,723,19.17,19.17],[722,719,19.16,19.01],[718,715,19,19],[714,711,18.95,18.95],[710,707,18.92,18.83],[706,703,18.75,18.75],[702,699,18.67,18.67],[698,695,18.66,18.58],[694,691,18.5,18.5],[690,687,18.42,18.42],[686,684,18.41,18.33],[683,680,18.25,18.25],[679,676,18.2,18.2],[675,672,18.17,18.17],[671,668,18.1,18.02],[667,664,18,18],[663,659,17.95,17.92],[658,655,17.85,17.83],[654,651,17.75,17.75],[650,647,17.7,17.58],[646,643,17.5,17.5],[642,638,17.45,17.45],[637,634,17.43,17.33],[633,629,17.25,17.25],[628,625,17.2,17.2],[624,620,17.17,17.08],[619,616,17,17],[615,611,16.95,16.95],[610,606,16.92,16.77],[605,601,16.75,16.75],[600,596,16.7,16.55],[595,591,16.5,16.5],[590,586,16.45,16.42],[585,580,16.35,16.33],[579,575,16.25,16.25],[574,569,16.2,16.08],[568,563,16,16],[562,557,15.95,15.83],[556,551,15.75,15.75],[550,544,15.7,15.58],[543,537,15.5,15.42],[536,530,15.35,15.25],[529,522,15.2,15.08],[521,513,15,15],[512,504,14.95,14.75],[503,494,14.7,14.52],[493,483,14.5,14.33],[482,469,14.25,14.08],[468,454,14,13.75],[453,434,13.7,13.33],[433,403,13.25,12.67],[402,27,12.6,6.7]]
+};
+const VNU_COMBO_MAP={A00:'A00',A01:'A01',B00:'B00',C00:'C00',D01:'D01',A02:'A00',C01:'C00',D07:'D01',D08:'D01',D14:'D01',D15:'D01'};
+function vnuBaseCombo(c){return VNU_COMBO_MAP[c]||'A00';}
+function vnuConv(dg,combo){
+  if(!(dg>0)) return null;
+  const base=vnuBaseCombo(combo), rows=VNU_QD_2026[base];
+  const last=rows[rows.length-1];
+  if(dg<last[1]) return null;
+  if(dg>rows[0][0]){
+    const thpt=rows[0][2];
+    return {pct:1,top:true,base,minDg:last[1],thpt,thpt100:thpt*10/3};
+  }
+  for(let idx=0;idx<rows.length;idx++){
+    const [dMax,dMin,tMax,tMin]=rows[idx];
+    if(dg>=dMin&&dg<=dMax){
+      const thpt=dMax===dMin?tMax:(tMin+((dg-dMin)/(dMax-dMin))*(tMax-tMin));
+      return {pct:idx+1,top:false,base,minDg:last[1],thpt,thpt100:thpt*10/3};
+    }
+    if(idx>0&&dg>dMax&&dg<rows[idx-1][1]){
+      const pMin=rows[idx-1][1], pTMin=rows[idx-1][3];
+      const thpt=tMax+((dg-dMax)/(pMin-dMax))*(pTMin-tMax);
+      return {pct:idx+1,top:false,base,minDg:last[1],thpt,thpt100:thpt*10/3};
+    }
+  }
+  return null;
+}
+const vnuPctTxt=cv=>cv.top?'Top 1% (<1%)':`Top ${cv.pct}%`;
+function vnuQdTableHtml(combo){
+  const base=vnuBaseCombo(combo), rows=VNU_QD_2026[base];
+  const mapNote=base!==combo?`<p class="note" style="margin:0 0 .5rem">Tổ hợp <b>${esc(combo)}</b> tra theo bảng tổ hợp gốc <b>${base}</b> (khung quy đổi bách phân vị ĐHQG-HCM năm 2026).</p>`:`<p class="note" style="margin:0 0 .5rem">Bảng bách phân vị quy đổi ĐGNL – THPT năm 2026 của ĐHQG-HCM cho tổ hợp <b>${base}</b> (nội suy tuyến tính trong từng nhóm phân vị).</p>`;
+  return `${mapNote}<div class="tbl qdbox"><table><thead><tr><th>Phân vị</th><th>Điểm ĐGNL</th><th>Điểm THPT (/30)</th><th>Quy đổi (/100)</th></tr></thead><tbody>${rows.map(([dMax,dMin,tMax,tMin],i)=>`<tr><td>${i+1}%</td><td class="num-col">${dMin} – ${dMax}</td><td class="num-col">${f2(tMin)} – ${f2(tMax)}</td><td class="num-col">${f2(tMin*10/3)} – ${f2(tMax*10/3)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
 function bkCalc(i){
   const q=a=>(2*a[0]+a[1]+a[2])/4*10;               // Toán hệ số 2, chia 4, nhân 10
-  const thpt=q(i.m), hb=q(i.h), nl=i.dg>0?i.dg/12:0.75*thpt;
+  const thpt=q(i.m), hb=q(i.h);
+  const cv=i.dg>0?vnuConv(i.dg,i.combo):null;
+  const nl=cv?cv.thpt100:0.75*thpt;
   const bonus=i.bonus||0, base=Math.min(100,0.7*nl+0.2*thpt+0.1*hb+bonus);   // đã gồm điểm cộng
   const ut=(KV[i.kv]+DT[i.dt])*100/30;               // quy đổi mức ưu tiên sang thang 100
   const prio=base>=75?(100-base)/25*ut:ut;
-  return {nl,thpt,hb,bonus,prio,total:Math.min(100,base+prio),fb:!(i.dg>0)};
+  return {nl,thpt,hb,bonus,prio,cv,total:Math.min(100,base+prio),fb:!cv};
 }
 
 function bindWsTabs(){
@@ -460,7 +503,7 @@ function schoolBK(s){
         <div class="panel-section">
           <div class="section-head">
             <h2><span class="sec-num">02</span> Điểm Đánh giá năng lực / V-ACT (Không bắt buộc)</h2>
-            <p>Bỏ trống cả 3 ô nếu không dự thi; hệ thống tự quy đổi phần năng lực bằng 0,75 × điểm THPT.</p>
+            <p>Quy đổi theo khung bách phân vị ĐHQG-HCM 2026 ứng với tổ hợp đang chọn. Bỏ trống cả 3 ô nếu không dự thi; hệ thống tự quy đổi phần năng lực bằng 0,75 × điểm THPT.</p>
           </div>
           <div class="grid-3">${inp('dnn',600,1)}${inp('dmt',300,1)}${inp('dkh',300,1)}</div>
         </div>
@@ -518,6 +561,9 @@ function schoolBK(s){
         <div id="ws-panel-match" class="ws-panel" role="tabpanel"><div id="match"><p class="empty">Bấm “Tính điểm xét tuyển” để đối chiếu.</p></div></div>
       </section>
     </div>
+    <div class="ref-box">
+      <details class="det"><summary>Khung quy đổi bách phân vị điểm ĐGNL sang điểm THPT năm 2026</summary><div id="qdbox"></div></details>
+    </div>
   </div></div>
   <footer class="footer"><div class="footer-main">
     <div class="footer-brand"><img class="footer-logo" src="${BK_LOGO_W}" alt="Logo ${esc(s.code)}"><div>
@@ -534,7 +580,7 @@ function schoolBK(s){
       <div class="footer-maps">${s.campuses.map(c=>`<div class="footer-map"><b>${esc(c.name)}</b><iframe title="Bản đồ ${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(c.mapq||c.address)}&z=16&ie=UTF8&iwloc=&output=embed"></iframe><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.mapq||c.address)}" target="_blank" rel="noopener">Mở Google Maps</a></div>`).join('')}</div></div>
   </div><div class="footer-bottom">Công cụ tính điểm tham khảo Trường Đại học Bách khoa - ĐHQG-HCM (không phải cổng tuyển sinh chính thức)</div></footer>`;
   bindWsTabs();
-  const labels=()=>COMBOS[$('combo').value].forEach((n,i)=>{$('lm'+i).textContent='THPT: '+n+(i?'':' (×2)');$('lh'+i).textContent='Học bạ TB 3 năm: '+n+(i?'':' (×2)');});
+  const labels=()=>{const c=$('combo').value;COMBOS[c].forEach((n,i)=>{$('lm'+i).textContent='THPT: '+n+(i?'':' (×2)');$('lh'+i).textContent='Học bạ TB 3 năm: '+n+(i?'':' (×2)');});$('qdbox').innerHTML=vnuQdTableHtml(c);};
   $('combo').addEventListener('change',labels); labels();
   [['dnn','Ngôn ngữ (tối đa 600)'],['dmt','Toán học (tối đa 300, ×2)'],['dkh','Tư duy khoa học (tối đa 300)']].forEach(([i,t])=>{$('l'+i).textContent=t;});
   [['bt','Điểm thưởng (≤ 10)'],['bh','Học thuật (≤ 2)'],['bv','Văn - Thể - Mỹ (≤ 2)'],['bx','Hoạt động XH (≤ 1)'],['bk1','Ngoại ngữ khác (≤ 2)'],['bk2','Tin học (≤ 2)'],['bk3','Chứng chỉ kỹ năng khác (tối đa 1)']].forEach(([i,t])=>{$('l'+i).textContent=t;});
@@ -565,10 +611,13 @@ function schoolBK(s){
     if(bv.some(x=>isNaN(x.v)||x.v<0||x.v>x.mx)){$('err').textContent='Điểm cộng: Điểm thưởng 0–10, Học thuật 0–2, Văn - Thể - Mỹ 0–2, Hoạt động xã hội 0–1, Khuyến khích: Ngoại ngữ khác 0–2, Tin học 0–2, Kỹ năng khác 0–1.';return;}
     const bonusRaw=bv.reduce((a,x)=>a+x.v,0), bonus=Math.min(10,bonusRaw), capped=bonusRaw>10;   // tổng điểm cộng tối đa 10 (thang 100)
     const dg=nf?(dv[0].v+2*dv[1].v+dv[2].v)*0.8:0;   // Toán x2, tối đa 1500, quy về thang 1200
+    const combo=$('combo').value;
     $('err').textContent='';
-    res=bkCalc({m,h,dg,bonus,kv:$('kv').value,dt:$('dt').value}); cur=-1;
+    res=bkCalc({m,h,dg,combo,bonus,kv:$('kv').value,dt:$('dt').value}); cur=-1;
     const notes=[];
-    if(res.fb) notes.push('Không nhập ĐGNL nên phần năng lực được quy đổi bằng 0,75 × điểm THPT.');
+    if(res.cv) notes.push(`ĐGNL (Toán ×2 → ${f2(dg)}/1200) thuộc ${vnuPctTxt(res.cv)} (bảng ${res.cv.base}), quy đổi tương đương ${f2(res.cv.thpt)}/30 (${f2(res.cv.thpt100)}/100).`);
+    else if(nf&&dg>0){const b=vnuBaseCombo(combo),mn=VNU_QD_2026[b][VNU_QD_2026[b].length-1][1];notes.push(`Điểm ĐGNL (${f2(dg)}) thấp hơn ngưỡng tối thiểu (${mn}) của khung quy đổi bảng ${b}, hệ thống tự quy đổi phần năng lực bằng 0,75 × điểm THPT.`);}
+    else if(res.fb) notes.push('Không nhập ĐGNL nên phần năng lực được quy đổi bằng 0,75 × điểm THPT.');
     if(capped) notes.push('Tổng điểm cộng bạn nhập là '+f2(bonusRaw)+', vượt mức tối đa nên chỉ tính 10 điểm.');
     $('out').innerHTML=`<div class="report-score-body">
       <div class="total">${f2(res.total)} <small>/ 100</small></div>
@@ -731,7 +780,6 @@ function matchMajors(s, score, planEl, matchEl){
 
 /* ===== HCMUS (Khoa học Tự nhiên): thang 30 =====
    Học lực = max(0,8×THPT + 0,2×học bạ ; 0,8×ĐGNL quy đổi + 0,2×học bạ); điểm xét tuyển = học lực + điểm cộng + điểm ưu tiên */
-const KHTN_QD=[[0,1139,30],[1,1108,29.75],[2,995,27.25],[3,967,26.7],[4,948,26.25],[5,932,25.85],[6,918,25.6],[7,905,25.5],[8,894,25.25],[9,883,25],[10,873,24.95],[11,863,24.75],[12,855,24.6],[13,847,24.45],[14,839,24.25],[15,831,24.2],[16,824,24],[17,816,23.95],[18,809,23.75],[19,802,23.7],[20,795,23.5],[21,789,23.45],[22,783,23.35],[23,777,23.25],[24,771,23.2],[25,766,23],[26,760,22.95],[27,755,22.75],[28,750,22.7],[29,745,22.6],[30,740,22.5],[31,735,22.45],[32,730,22.25],[33,725,22.2],[34,721,22],[35,716,21.95],[36,712,21.85],[37,707,21.75],[38,703,21.7],[39,699,21.5],[40,694,21.45],[41,690,21.3],[42,686,21.2],[43,682,21.1],[44,678,21],[45,674,20.95],[46,671,20.75],[47,667,20.7],[48,663,20.5],[49,659,20.45],[50,655,20.3],[51,651,20.2],[52,648,20.05],[53,644,19.95],[54,641,19.85],[55,637,19.75],[56,633,19.6],[57,629,19.5],[58,626,19.35],[59,622,19.25],[60,618,19.15],[61,615,19],[62,611,18.95],[63,608,18.75],[64,604,18.7],[65,600,18.5],[66,597,18.45],[67,593,18.25],[68,589,18.1],[69,586,18],[70,582,17.85],[71,578,17.75],[72,574,17.6],[73,570,17.45],[74,566,17.3],[75,562,17.15],[76,558,17],[77,554,16.85],[78,550,16.7],[79,545,16.55],[80,541,16.4],[81,536,16.2],[82,532,16.05],[83,527,15.9],[84,522,15.75],[85,517,15.55],[86,512,15.4],[87,506,15.2],[88,501,15],[89,495,14.8],[90,489,14.55],[91,483,14.35],[92,476,14.1],[93,469,13.85],[94,461,13.6],[95,453,13.3],[96,443,13],[97,431,12.6],[98,417,12.2],[99,399,11.6],[100,370,10.85]];   // [phân vị %, điểm ĐGNL, điểm THPT tương đương]; phân vị 0 = "<1%"
 const KHTN_BONUS=[
   [0,'Không có điểm cộng'],
   [1.5,'1,5 điểm – HSG/KHKT quốc gia, quốc tế (Nhất/Nhì/Ba); ICPC (Vô địch/Nhất/Nhì)'],
@@ -741,16 +789,11 @@ const KHTN_BONUS=[
   [0.25,'0,25 điểm – 3 năm trường chuyên/năng khiếu (149 trường ưu tiên), học lực Tốt cả 3 năm'],
   [0.15,'0,15 điểm – 3 năm trường không chuyên (149 trường ưu tiên), học lực Tốt cả 3 năm']
 ];
-const pctTxt=p=>p===0?'<1%':p+'%';
-function khtnConv(dg){            // tra khung quy đổi: lấy dòng đầu tiên có điểm ĐGNL ≤ điểm của thí sinh
-  const r=dg>=KHTN_QD[0][1]?KHTN_QD[0]:KHTN_QD.find(x=>x[1]<=dg);
-  return r?{pct:r[0],thpt:r[2]}:null;
-}
 function khtnCalc(i){
-  const hl1=0.8*i.thptSum+0.2*i.hbSum;
-  const cv=i.dg>0?khtnConv(i.dg):null;
+  const hl1=i.thptSum!==null?(0.8*i.thptSum+0.2*i.hbSum):null;
+  const cv=i.dg>0?vnuConv(i.dg,i.combo):null;
   const hl2=cv?0.8*cv.thpt+0.2*i.hbSum:null;
-  const hl=hl2===null?hl1:Math.max(hl1,hl2);
+  const hl=hl1===null?hl2:(hl2===null?hl1:Math.max(hl1,hl2));
   const base=Math.min(30,hl+i.bonus), pri=KV[i.kv]+DT[i.dt];
   const prio=base>=22.5?((30-base)/7.5)*pri:pri;
   return {hl1,hl2,cv,hl,bonus:i.bonus,prio,total:Math.min(30,base+prio)};
@@ -770,7 +813,7 @@ function schoolKHTN(s){
         <div class="panel-section">
           <div class="section-head">
             <h2><span class="sec-num">01</span> Điểm thi THPT &amp; Học bạ</h2>
-            <p>Chọn tổ hợp 3 môn cao nhất của ngành; nhập điểm thi THPT và điểm trung bình 3 năm (lớp 10, 11, 12) của từng môn.</p>
+            <p>Chọn tổ hợp 3 môn cao nhất của ngành; nhập điểm trung bình học bạ 3 năm (lớp 10, 11, 12). Có thể bỏ trống cả 3 ô điểm thi THPT nếu chỉ xét bằng ĐGNL + Học bạ.</p>
           </div>
           <div class="grid"><div><label for="combo">Tổ hợp xét tuyển</label><select id="combo">${cs.map(k=>`<option value="${k}">${k} (${COMBOS[k].join(', ')})</option>`).join('')}</select></div></div>
           <div class="grid-3" style="margin-top:.85rem">${[0,1,2].map(i=>inp('m'+i,10,.05)).join('')}</div>
@@ -833,31 +876,39 @@ function schoolKHTN(s){
     <div class="ref-box">
       <details class="det"><summary>Ngưỡng đầu vào và điều kiện đặc thù (HCMUS 2026)</summary>
         <ul class="note"><li>Sàn cơ bản (THPT 2026): tổng điểm gốc 3 môn (tổ hợp xét tuyển hoặc Toán + Văn + 1 môn khác) từ 15,00 trở lên.</li><li>Thiết kế vi mạch và Công nghệ bán dẫn: Toán nằm trong top 20% và tổ hợp 3 môn trong top 25% cả nước.</li><li>Kỹ thuật hạt nhân: Toán và Lý từ 7,5 trở lên (hoặc phần Toán ĐGNL từ 225 điểm trở lên).</li></ul></details>
-      <details class="det"><summary>Khung quy đổi điểm ĐGNL sang điểm THPT năm 2026</summary>
-        <div class="tbl qdbox"><table><thead><tr><th>Phân vị</th><th>Điểm ĐGNL</th><th>Điểm THPT</th></tr></thead><tbody>${KHTN_QD.map(([p,d,t])=>`<tr><td>${pctTxt(p)}</td><td class="num-col">${d}</td><td class="num-col">${f2(t)}</td></tr>`).join('')}</tbody></table></div></details>
+      <details class="det"><summary>Khung quy đổi bách phân vị điểm ĐGNL sang điểm THPT năm 2026</summary>
+        <div id="qdbox"></div></details>
     </div>
   </div></div>
   ${renderSchoolFooter(s)}`;
   bindWsTabs();
-  const labels=()=>COMBOS[$('combo').value].forEach((n,i)=>{$('lm'+i).textContent='THPT: '+n;$('lh'+i).textContent='Học bạ TB 3 năm: '+n;});
+  const labels=()=>{const c=$('combo').value;COMBOS[c].forEach((n,i)=>{$('lm'+i).textContent='THPT: '+n;$('lh'+i).textContent='Học bạ TB 3 năm: '+n;});$('qdbox').innerHTML=vnuQdTableHtml(c);};
   $('combo').addEventListener('change',labels); labels();
   $('ldg').textContent='Điểm ĐGNL (tối đa 1200)';
   $('go').addEventListener('click',()=>{
-    const rd=id=>$(id).value===''?NaN:parseFloat($(id).value), m=[0,1,2].map(i=>rd('m'+i)), h=[0,1,2].map(i=>rd('h'+i));
-    if([...m,...h].some(v=>isNaN(v)||v<0||v>10)){$('err').textContent='Nhập đủ điểm thi THPT và học bạ của 3 môn, mỗi môn từ 0 đến 10.';return;}
+    const rd=id=>$(id).value===''?NaN:parseFloat($(id).value);
+    const mRaw=[0,1,2].map(i=>$(`m${i}`).value===''?null:parseFloat($(`m${i}`).value));
+    const h=[0,1,2].map(i=>rd('h'+i));
+    if(h.some(v=>isNaN(v)||v<0||v>10)){$('err').textContent='Nhập đủ điểm trung bình học bạ 3 năm của 3 môn, mỗi môn từ 0 đến 10.';return;}
+    const nfM=mRaw.filter(v=>v!==null).length;
+    if(nfM&&(nfM<3||mRaw.some(v=>isNaN(v)||v<0||v>10))){$('err').textContent='Nhập đủ điểm thi THPT của 3 môn (0 đến 10) hoặc bỏ trống cả 3 ô nếu chỉ xét bằng ĐGNL + Học bạ.';return;}
     const dg=$('dg').value===''?0:parseFloat($('dg').value);
     if(isNaN(dg)||dg<0||dg>1200){$('err').textContent='Điểm ĐGNL nằm trong khoảng 0 đến 1200 (hoặc bỏ trống nếu không thi).';return;}
+    const combo=$('combo').value, b=vnuBaseCombo(combo), mn=VNU_QD_2026[b][VNU_QD_2026[b].length-1][1];
+    const hasThpt=nfM===3;
+    if(!hasThpt&&!(dg>=mn)){$('err').textContent=`Cần nhập đủ 3 môn thi THPT hoặc nhập điểm ĐGNL hợp lệ (từ ${mn} trở lên theo bảng ${b}) để tính điểm.`;return;}
     $('err').textContent='';
-    const thptSum=m[0]+m[1]+m[2], hbSum=h[0]+h[1]+h[2];
-    const r=khtnCalc({thptSum,hbSum,dg,bonus:parseFloat($('bonus').value)||0,kv:$('kv').value,dt:$('dt').value});
-    const win=r.hl2!==null&&r.hl2>r.hl1?'ĐGNL quy đổi':'THPT';
+    const thptSum=hasThpt?(mRaw[0]+mRaw[1]+mRaw[2]):null, hbSum=h[0]+h[1]+h[2];
+    const r=khtnCalc({thptSum,hbSum,dg,combo,bonus:parseFloat($('bonus').value)||0,kv:$('kv').value,dt:$('dt').value});
+    const win=r.hl1===null?'ĐGNL quy đổi':(r.hl2!==null&&r.hl2>r.hl1?'ĐGNL quy đổi':'THPT');
     const notes=[];
-    if(r.cv) notes.push(`ĐGNL ${dg} thuộc phân vị ${pctTxt(r.cv.pct)}, quy đổi tương đương ${f2(r.cv.thpt)} điểm THPT.`);
-    if(dg>0&&!r.cv) notes.push('Điểm ĐGNL dưới 370 nên không có trong khung quy đổi, chỉ tính theo điểm THPT.');
-    if(thptSum<15) notes.push('Tổng điểm gốc 3 môn THPT dưới 15,00, chưa đạt ngưỡng đầu vào cơ bản của HCMUS.');
+    if(r.cv) notes.push(`ĐGNL ${dg} thuộc ${vnuPctTxt(r.cv)} (bảng ${r.cv.base}), quy đổi tương đương ${f2(r.cv.thpt)} điểm THPT.`);
+    if(dg>0&&!r.cv) notes.push(`Điểm ĐGNL dưới ${mn} nên không có trong khung quy đổi bảng ${b}, chỉ tính theo điểm THPT.`);
+    if(thptSum===null) notes.push('Không nhập điểm thi THPT: hệ thống tính trực tiếp theo ĐGNL quy đổi (80%) + Học bạ (20%).');
+    if(thptSum!==null&&thptSum<15) notes.push('Tổng điểm gốc 3 môn THPT dưới 15,00, chưa đạt ngưỡng đầu vào cơ bản của HCMUS.');
     $('out').innerHTML=`<div class="report-score-body">
       <div><div class="total">${f2(r.total)} <small>/ 30</small></div><p class="note" style="margin-top:.25rem">Quy đổi thang 100: <b style="color:#111827">${f2(to100(Math.round(r.total*100)/100))}</b> / 100</p></div>
-      <div class="break"><span>Học lực THPT: <b>${f2(r.hl1)}</b></span>${r.hl2!==null?`<span>Học lực ĐGNL: <b>${f2(r.hl2)}</b></span>`:''}<span>Học lực (${win}): <b>${f2(r.hl)}</b></span><span>Điểm cộng: <b>${f2(r.bonus)}</b></span><span>Ưu tiên: <b>${f2(r.prio)}</b></span></div>
+      <div class="break">${r.hl1!==null?`<span>Học lực THPT: <b>${f2(r.hl1)}</b></span>`:''}${r.hl2!==null?`<span>Học lực ĐGNL: <b>${f2(r.hl2)}</b></span>`:''}<span>Học lực (${win}): <b>${f2(r.hl)}</b></span><span>Điểm cộng: <b>${f2(r.bonus)}</b></span><span>Ưu tiên: <b>${f2(r.prio)}</b></span></div>
     </div>${notes.length?`<div class="report-notes">${notes.map(n=>`<p>${n}</p>`).join('')}</div>`:''}`;
     khtnMatch(s,r.total,$('plan'),$('match'));
     const rs=$('results-section');
@@ -933,6 +984,7 @@ function renderComposite100(s){
   document.title='Tính điểm '+s.code;
   const $=id=>document.getElementById(id);
   const w=s.weights||{thpt:0.45,dgnl:0.45,hb:0.10};
+  const mc=s.missingCoef||null, canSkipHb=!!(mc&&(mc.hbFromDg||mc.hbFromThpt));
   const cs=(s.combos&&s.combos.length)?s.combos:Object.keys(COMBOS);
   const bonusMax=s.bonusMax||10;
   const inp=(id,max,st,ph)=>`<div><label id="l${id}" for="${id}"></label><input id="${id}" type="number" min="0" max="${max}" step="${st}" placeholder="${ph||''}" inputmode="decimal"></div>`;
@@ -948,7 +1000,7 @@ function renderComposite100(s){
         <div class="panel-section">
           <div class="section-head">
             <h2><span class="sec-num">01</span> Tổ hợp, điểm thi THPT &amp; Học bạ</h2>
-            <p>Chọn tổ hợp xét tuyển và nhập điểm thi THPT (thang 10) cùng điểm trung bình học bạ 3 năm của từng môn.</p>
+            <p>${canSkipHb?'Chọn tổ hợp xét tuyển và nhập điểm thi THPT, học bạ 3 năm (thang 10). Có thể bỏ trống nhóm điểm không có để hệ thống tự quy đổi theo hệ số HS1–HS4.':'Chọn tổ hợp xét tuyển và nhập điểm trung bình học bạ 3 năm của từng môn (thang 10). Có thể bỏ trống cả 3 ô điểm thi THPT nếu chỉ xét bằng ĐGNL + Học bạ.'}</p>
           </div>
           <div class="grid"><div><label for="combo">Tổ hợp xét tuyển</label><select id="combo">${cs.filter(k=>COMBOS[k]).map(k=>`<option value="${k}">${k} (${COMBOS[k].join(', ')})</option>`).join('')}</select></div></div>
           <div class="grid-3" style="margin-top:.85rem">${[0,1,2].map(i=>inp('m'+i,10,.05,'0 – 10')).join('')}</div>
@@ -957,7 +1009,7 @@ function renderComposite100(s){
         <div class="panel-section">
           <div class="section-head">
             <h2><span class="sec-num">02</span> Điểm Đánh giá năng lực ĐHQG-HCM (Thang 1200)</h2>
-            <p>Quy đổi về thang 100 (÷ 12). Nếu không thi ĐGNL, để trống ô này để hệ thống tự quy đổi theo phương án không ĐGNL.</p>
+            <p>Quy đổi theo khung bách phân vị ĐHQG-HCM 2026 ứng với tổ hợp đang chọn. Nếu không thi ĐGNL, để trống ô này để hệ thống tự quy đổi theo phương án không ĐGNL.</p>
           </div>
           <div class="grid-2">${inp('dg',1200,1,'VD: 920')}</div>
         </div>
@@ -1011,12 +1063,15 @@ function renderComposite100(s){
       </section>
     </div>
 
-    ${s.extraNotes?`<div class="ref-box"><details class="det"><summary>Ghi chú phương thức &amp; dữ liệu điểm chuẩn 2026 của ${esc(s.code)}</summary><ul class="note">${s.extraNotes.map(n=>`<li>${n}</li>`).join('')}</ul></details></div>`:''}
+    <div class="ref-box">
+      ${s.extraNotes?`<details class="det"><summary>Ghi chú phương thức &amp; dữ liệu điểm chuẩn 2026 của ${esc(s.code)}</summary><ul class="note">${s.extraNotes.map(n=>`<li>${n}</li>`).join('')}</ul></details>`:''}
+      <details class="det"><summary>Khung quy đổi bách phân vị điểm ĐGNL sang điểm THPT năm 2026</summary><div id="qdbox"></div></details>
+    </div>
   </div></div>
   ${renderSchoolFooter(s)}`;
 
   bindWsTabs();
-  const labels=()=>COMBOS[$('combo').value].forEach((n,i)=>{$('lm'+i).textContent='THPT: '+n;$('lh'+i).textContent='Học bạ TB 3 năm: '+n;});
+  const labels=()=>{const c=$('combo').value;COMBOS[c].forEach((n,i)=>{$('lm'+i).textContent='THPT: '+n;$('lh'+i).textContent='Học bạ TB 3 năm: '+n;});$('qdbox').innerHTML=vnuQdTableHtml(c);};
   $('combo').addEventListener('change',labels); labels();
   $('ldg').textContent='Điểm thi ĐGNL ĐHQG-HCM (0 – 1200)';
 
@@ -1030,25 +1085,76 @@ function renderComposite100(s){
   $('major-search').addEventListener('input',()=>{if(lastRows.length)drawTable();});
 
   $('go').addEventListener('click',()=>{
-    const rd=id=>$(id).value===''?NaN:parseFloat($(id).value);
-    const m=[0,1,2].map(i=>rd('m'+i)), h=[0,1,2].map(i=>rd('h'+i));
-    if([...m,...h].some(v=>isNaN(v)||v<0||v>10)){$('err').textContent='Nhập đủ điểm thi THPT và điểm trung bình học bạ 3 năm của 3 môn (0 – 10).';return;}
+    const mRaw=[0,1,2].map(i=>$(`m${i}`).value===''?null:parseFloat($(`m${i}`).value));
+    const hRaw=[0,1,2].map(i=>$(`h${i}`).value===''?null:parseFloat($(`h${i}`).value));
+    const nfH=hRaw.filter(v=>v!==null).length;
+    if(canSkipHb){
+      if(nfH&&(nfH<3||hRaw.some(v=>isNaN(v)||v<0||v>10))){$('err').textContent='Nhập đủ học bạ 3 năm của 3 môn (0 – 10) hoặc bỏ trống cả 3 ô để quy đổi bằng hệ số.';return;}
+    }else{
+      if(nfH<3||hRaw.some(v=>isNaN(v)||v<0||v>10)){$('err').textContent='Nhập đủ điểm trung bình học bạ 3 năm của 3 môn (0 – 10).';return;}
+    }
+    const nfM=mRaw.filter(v=>v!==null).length;
+    if(nfM&&(nfM<3||mRaw.some(v=>isNaN(v)||v<0||v>10))){$('err').textContent='Nhập đủ điểm thi THPT của 3 môn (0 – 10) hoặc bỏ trống cả 3 ô nếu không có điểm THPT.';return;}
     const dg=$('dg').value===''?0:parseFloat($('dg').value);
     if(isNaN(dg)||dg<0||dg>1200){$('err').textContent='Điểm ĐGNL nằm trong khoảng 0 đến 1200 (hoặc để trống nếu không thi).';return;}
     const bonus=parseFloat($('bonus').value)||0;
     if(bonus<0||bonus>bonusMax){$('err').textContent=`Điểm cộng nằm trong khoảng 0 đến ${bonusMax} điểm.`;return;}
+    const combo=$('combo').value, b=vnuBaseCombo(combo), mn=VNU_QD_2026[b][VNU_QD_2026[b].length-1][1];
+    const hasThpt=nfM===3, hasHb=nfH===3;
+    const cv=dg>0?vnuConv(dg,combo):null;
+    if(!hasThpt&&!cv){$('err').textContent=`Cần nhập đủ 3 môn thi THPT hoặc nhập điểm ĐGNL hợp lệ (từ ${mn} trở lên theo bảng ${b}) để tính điểm.`;return;}
     $('err').textContent='';
 
-    const thpt100=((m[0]+m[1]+m[2])/30)*100;
-    const hb100=((h[0]+h[1]+h[2])/30)*100;
-    const dgnl100=dg>0?(dg/12):null;
-    let hl=0, modeNote='';
-    if(dgnl100!==null){
-      hl=w.thpt*thpt100 + w.dgnl*dgnl100 + w.hb*hb100;
+    const thpt100=hasThpt?(((mRaw[0]+mRaw[1]+mRaw[2])/30)*100):null;
+    const hb100=hasHb?(((hRaw[0]+hRaw[1]+hRaw[2])/30)*100):null;
+    const dgnl100=cv?cv.thpt100:null;
+    const pctNoOther=Math.round((1-w.hb)*1000)/10, pctHb=Math.round(w.hb*1000)/10;
+    let hl=0, showThpt=thpt100, showDg=dgnl100, showHb=hb100;
+    const notes=[];
+    if(cv) notes.push(`ĐGNL ${dg} thuộc ${vnuPctTxt(cv)} (bảng ${cv.base}), quy đổi tương đương ${f2(cv.thpt)}/30 (${f2(dgnl100)}/100).`);
+    if(dg>0&&!cv) notes.push(`Điểm ĐGNL ${dg} thấp hơn ngưỡng tối thiểu (${mn}) của khung quy đổi bảng ${b}, nên tính như trường hợp thiếu ĐGNL.`);
+    if(mc){
+      let tEff=thpt100, dEff=dgnl100, hEff=hb100;
+      if(tEff===null&&dEff!==null&&mc.thptFromDg){
+        tEff=Math.min(100, dEff*mc.thptFromDg);
+        notes.push(`Thiếu điểm THPT: quy đổi THPT = ĐGNL × ${String(mc.thptFromDg).replace('.',',')} = ${f2(tEff)}/100.`);
+      }
+      if(dEff===null&&tEff!==null&&mc.dgFromThpt){
+        dEff=Math.min(100, tEff*mc.dgFromThpt);
+        notes.push(`Thiếu điểm ĐGNL: quy đổi ĐGNL = THPT × ${String(mc.dgFromThpt).replace('.',',')} = ${f2(dEff)}/100.`);
+      }
+      if(hEff===null){
+        if(thpt100!==null&&mc.hbFromThpt){
+          hEff=Math.min(100, thpt100*mc.hbFromThpt);
+          notes.push(`Thiếu điểm Học bạ: quy đổi Học bạ = THPT × ${String(mc.hbFromThpt).replace('.',',')} = ${f2(hEff)}/100.`);
+        }else if(dgnl100!==null&&mc.hbFromDg){
+          hEff=Math.min(100, dgnl100*mc.hbFromDg);
+          notes.push(`Thiếu điểm Học bạ: quy đổi Học bạ = ĐGNL × ${String(mc.hbFromDg).replace('.',',')} = ${f2(hEff)}/100.`);
+        }
+      }
+      showThpt=tEff; showDg=dEff; showHb=hEff;
+      hl=w.thpt*tEff + w.dgnl*dEff + w.hb*hEff;
+    }else if(thpt100!==null&&dgnl100!==null){
+      const c3=w.thpt*thpt100 + w.dgnl*dgnl100 + w.hb*hb100;
+      if(s.bestOfThree){
+        const cThpt=(1-w.hb)*thpt100 + w.hb*hb100;
+        const cDg=(1-w.hb)*dgnl100 + w.hb*hb100;
+        const opts=[
+          {v:c3,lbl:`${Math.round(w.thpt*1000)/10}% THPT + ${Math.round(w.dgnl*1000)/10}% ĐGNL + ${pctHb}% Học bạ`},
+          {v:cThpt,lbl:`${pctNoOther}% THPT + ${pctHb}% Học bạ`},
+          {v:cDg,lbl:`${pctNoOther}% ĐGNL + ${pctHb}% Học bạ`}
+        ].sort((a,b)=>b.v-a.v);
+        hl=opts[0].v;
+        notes.push(`Có đủ 3 nguồn điểm: hệ thống chọn phương án cao nhất là ${opts[0].lbl} (${f2(hl)}/100).`);
+      }else{
+        hl=c3;
+      }
+    }else if(thpt100!==null){
+      hl=(1-w.hb)*thpt100 + w.hb*hb100;
+      if(!(dg>0)) notes.push(`Không nhập ĐGNL: hệ thống tự tính theo phương án THPT (${pctNoOther}%) + Học bạ (${pctHb}%).`);
     }else{
-      const thptNoDg=1-w.hb;
-      hl=thptNoDg*thpt100 + w.hb*hb100;
-      modeNote=`Không nhập ĐGNL: hệ thống tự tính theo phương án THPT (${Math.round(thptNoDg*100)}%) + Học bạ (${Math.round(w.hb*100)}%).`;
+      hl=(1-w.hb)*dgnl100 + w.hb*hb100;
+      notes.push(`Không nhập THPT: hệ thống tự tính theo phương án ĐGNL quy đổi (${pctNoOther}%) + Học bạ (${pctHb}%).`);
     }
     const base=Math.min(100, hl+bonus);
     const ut=(KV[$('kv').value]+DT[$('dt').value])*(100/30);
@@ -1057,8 +1163,8 @@ function renderComposite100(s){
 
     $('out').innerHTML=`<div class="report-score-body">
       <div><div class="total">${f2(total)} <small>/ 100</small></div><p class="note" style="margin-top:.25rem">Tương đương thang 30: <b style="color:#111827">${f2(total*0.3)}</b> / 30</p></div>
-      <div class="break"><span>THPT (/100): <b>${f2(thpt100)}</b></span>${dgnl100!==null?`<span>ĐGNL (/100): <b>${f2(dgnl100)}</b></span>`:''}<span>Học bạ (/100): <b>${f2(hb100)}</b></span><span>Điểm cộng: <b>${f2(bonus)}</b></span><span>Ưu tiên: <b>${f2(prio)}</b></span></div>
-    </div>${modeNote?`<div class="report-notes"><p>${modeNote}</p></div>`:''}`;
+      <div class="break">${showThpt!==null?`<span>THPT${thpt100===null?' qđ':''} (/100): <b>${f2(showThpt)}</b></span>`:''}${showDg!==null?`<span>ĐGNL qđ (/100): <b>${f2(showDg)}</b></span>`:''}${showHb!==null?`<span>Học bạ${hb100===null?' qđ':''} (/100): <b>${f2(showHb)}</b></span>`:''}<span>Điểm cộng: <b>${f2(bonus)}</b></span><span>Ưu tiên: <b>${f2(prio)}</b></span></div>
+    </div>${notes.length?`<div class="report-notes">${notes.map(n=>`<p>${n}</p>`).join('')}</div>`:''}`;
 
     lastRows=s.majors.map(x=>({...x,d:total-x.benchmark})).sort((a,b)=>b.benchmark-a.benchmark);
     const safe=lastRows.filter(x=>x.d>=3), mid=lastRows.filter(x=>x.d<3&&x.d>=-1.5), risk=lastRows.filter(x=>x.d<-1.5);
@@ -1187,6 +1293,7 @@ const USSH_MAJORS=`7320104#Truyền thông đa phương tiện#88.80#C00, D01, D
 
 Object.assign(SCHOOLS.find(x=>x.id==='ussh'),{
   render:renderComposite100,
+  bestOfThree:true,
   weights:{thpt:0.45,dgnl:0.45,hb:0.10},
   combos:['C00','D01','D14','D15','A01'],
   bonusMax:10,
@@ -1238,10 +1345,11 @@ const IU_MAJORS=`7220201#Ngôn ngữ Anh#73.00#D01, D14, D15
 
 Object.assign(SCHOOLS.find(x=>x.id==='iu'),{
   render:renderComposite100,
-  weights:{thpt:0.35,dgnl:0.50,hb:0.15},
+  weights:{thpt:0.40,dgnl:0.50,hb:0.10},
+  missingCoef:{thptFromDg:1.28,hbFromDg:1.31,dgFromThpt:0.83,hbFromThpt:1.02},
   combos:['A00','A01','B00','D01','D07','D08'],
   bonusMax:10,
-  formulaDesc:'Xét tuyển tổng hợp HCMIU 2026 (thang 100): kết hợp ĐGNL ĐHQG-HCM (~50%) + THPT (~35%) + Học bạ (~15%) + Điểm cộng + Ưu tiên.',
+  formulaDesc:'Xét tuyển tổng hợp HCMIU 2026 (thang 100): 50% ĐGNL ĐHQG-HCM + 40% THPT + 10% Học bạ + Điểm cộng + Ưu tiên (hỗ trợ quy đổi hệ số HS1–HS4 khi thiếu thành phần).',
   bonusNotes:[
     '<b>Chứng chỉ tiếng Anh quốc tế</b> (IELTS, TOEFL iBT, TOEIC...): được quy đổi điểm môn Tiếng Anh (ví dụ IELTS 5.0–7.0+ quy đổi 8.0–10.0) hoặc cộng điểm thưởng.',
     '<b>Giải thưởng HSG &amp; Nghiên cứu khoa học</b> các cấp được cộng điểm khuyến khích theo đề án tuyển sinh 2026.',
@@ -1267,6 +1375,7 @@ const UHS_MAJORS=`7720101#Y khoa#82.60#B00, A02
 Object.assign(SCHOOLS.find(x=>x.id==='uhs'),{
   render:renderComposite100,
   weights:{thpt:0.30,dgnl:0.50,hb:0.20},
+  missingCoef:{dgFromThpt:0.87,thptFromDg:1.15},
   combos:['B00','A02','A00'],
   bonusMax:10,
   formulaDesc:'Xét tuyển tổng hợp UHS 2026 (thang 100): 50% ĐGNL ĐHQG-HCM + 30% THPT + 20% Học bạ 3 năm + Điểm cộng + Ưu tiên.',
